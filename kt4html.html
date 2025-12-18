@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка продукта</title>
+    <style>
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+        .product-info h2 {
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+            color: #333;
+        }
+        .product-info p {
+            margin: 0 0 12px 0;
+            color: #666;
+            line-height: 1.4;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+        .additional-image {
+            display: none;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 767px) {
+            .product-card {
+                flex-direction: column;
+            }
+            
+            .product-image {
+                margin-bottom: 16px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .product-card {
+                flex-direction: row;
+                gap: 24px;
+            }
+            
+            .main-image-wrapper {
+                flex: 1;
+            }
+            
+            .product-info {
+                flex: 1;
+            }
+            
+            .product-image {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .product-card {
+                flex-direction: row;
+                gap: 32px;
+            }
+            
+            .image-container {
+                flex: 2;
+                flex-direction: row;
+            }
+            
+            .main-image-wrapper {
+                flex: 1;
+            }
+            
+            .product-info {
+                flex: 1;
+            }
+            
+            .additional-image {
+                display: block;
+                flex: 1;
+                margin-top: 0;
+            }
+            
+            .product-image {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="product-card">
+        
+        <img 
+            src="i (1).webp" 
+            srcset="i (1).webp 400w,
+                    i (1).webp 800w,
+                    i (1).webp 1200w"
+            sizes="(max-width: 767px) 100vw,
+                   (min-width: 768px) and (max-width: 1024px) 50vw,
+                   (min-width: 1025px) 33vw"
+            alt="Смартфон Premium X - основной вид"
+            class="product-image main-image"
+        >
+        
+        <div class="product-info">
+            <h2>Смартфон Premium X</h2>
+            <p>Мощный смартфон с потрясающей камерой, быстрым процессором и долгим временем работы от аккумулятора.</p>
+            <span class="price">34 999 руб.</span>
+        </div>
+    </div>
+</body>
+</html>
